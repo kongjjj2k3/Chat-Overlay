@@ -2,7 +2,7 @@
 <div align="center">
 <img src="pics/Logo.jpg" width="150" height="150" alt="Chat Overlay">
 
-<h1>Chat Overlay</h1>
+<h1>𝗖𝗵𝗮𝘁 𝗢𝘃𝗲𝗿𝗹𝗮𝘆</h1>
 
 *An Android Transparent Youtube/Twitch/Kick Chat viewer app for IRL streaming.*
 <br><br>
