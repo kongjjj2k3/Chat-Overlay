@@ -5,6 +5,7 @@
 <h1>𝗖𝗵𝗮𝘁 𝗢𝘃𝗲𝗿𝗹𝗮𝘆</h1>
 
 *An Android Transparent Youtube/Twitch/Kick Chat viewer app for IRL streaming.*
+$\color{gold}\textsf{There is no login feature, and typing or replying to messages is not supported; it functions strictly as a chat viewer."}$
 <br><br>
 [![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://twitch.tv)
 [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com)
