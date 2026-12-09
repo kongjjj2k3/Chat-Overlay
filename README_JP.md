@@ -5,6 +5,7 @@
 <h1>Chat Overlay</h1>
 
 *ログイン不要 Android向けの透明なYouTube/Twitch/Kickチャットオーバーレイ、ライブ配信で使用するもの。*
+$\color{gold}\textsf{ログイン機能なし。メッセージの入力・返信は不可で、チャット閲覧専用（チャットビューアー）です。}$
 <br><br>
 [![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://twitch.tv)
 [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com)
