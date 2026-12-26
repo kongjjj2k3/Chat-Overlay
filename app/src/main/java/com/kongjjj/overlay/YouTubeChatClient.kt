@@ -83,26 +83,96 @@ class YouTubeChatClient {
     private fun resolveLiveVideoId(channelId: String): String? {
         val url = "https://www.youtube.com/channel/$channelId/live"
         val request = Request.Builder().url(url)
-            .header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36")
+            .header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36")
+            .header("Accept-Language", "zh-TW,zh;q=0.9,en-US;q=0.8")
             .build()
 
         return try {
             val response = http.newCall(request).execute()
-            // YouTube redirects /live to the watch page. We want the final URL.
-            val finalUrl = response.request.url.toString()
-            
-            // Extract v=VIDEO_ID from URL
-            var videoId = Regex("[?&]v=([^&]+)").find(finalUrl)?.groupValues?.get(1)
-            
-            if (videoId == null) {
-                // Try extracting from HTML if redirect didn't happen as expected
-                val html = response.body.string()
-                videoId = Regex("\"videoId\":\"([^\"]{11})\"").find(html)?.groupValues?.get(1)
+            val html = response.body.string()
+
+            val startMarker = "var ytInitialData ="
+            var startPos = html.indexOf(startMarker)
+            if (startPos == -1) {
+                val altStartMarker = "window[\"ytInitialData\"] ="
+                startPos = html.indexOf(altStartMarker)
+                if (startPos != -1) {
+                    startPos += altStartMarker.length
+                }
+            } else {
+                startPos += startMarker.length
             }
-            
-            videoId
+
+            if (startPos == -1) {
+                Log.d(tag, "ytInitialData not found for $channelId (Channel offline)")
+                return null
+            }
+
+            val endPos = html.indexOf(";</script>", startPos)
+            if (endPos == -1) {
+                Log.d(tag, "ytInitialData end marker not found for $channelId")
+                return null
+            }
+
+            val jsonString = html.substring(startPos, endPos).trim()
+            val json = JSONObject(jsonString)
+
+            val twoColumnWatchNextResults = json.optJSONObject("contents")
+                ?.optJSONObject("twoColumnWatchNextResults")
+                ?: return null // Not a watch page -> channel is offline
+
+            val videoId = json.optJSONObject("currentVideoEndpoint")
+                ?.optJSONObject("watchEndpoint")
+                ?.optString("videoId")
+                ?.takeIf { it.isNotBlank() }
+                ?: Regex("""[?&]v=([^&]+)""").find(response.request.url.toString())?.groupValues?.get(1)
+
+            if (videoId.isNullOrBlank()) {
+                Log.d(tag, "No videoId in currentVideoEndpoint for $channelId")
+                return null
+            }
+
+            val results = twoColumnWatchNextResults.optJSONObject("results")
+                ?.optJSONObject("results")
+                ?.optJSONArray("contents")
+
+            var isWatchLive = false
+            var watchOwnerId: String? = null
+
+            if (results != null) {
+                for (i in 0 until results.length()) {
+                    val item = results.optJSONObject(i) ?: continue
+                    val vPrimary = item.optJSONObject("videoPrimaryInfoRenderer")
+                    if (vPrimary != null) {
+                        val viewCountObj = vPrimary.optJSONObject("viewCount")?.optJSONObject("videoViewCountRenderer")
+                        val isLiveBool = viewCountObj?.optBoolean("isLive", false) == true
+                        val viewText = viewCountObj?.toString() ?: ""
+                        if (isLiveBool || viewText.contains("觀看") || viewText.contains("watching") || viewText.contains("LIVE")) {
+                            isWatchLive = true
+                        }
+                    }
+
+                    val vSecondary = item.optJSONObject("videoSecondaryInfoRenderer")
+                    if (vSecondary != null) {
+                        val owner = vSecondary.optJSONObject("owner")?.optJSONObject("videoOwnerRenderer")
+                        val browseEndpoint = owner?.optJSONObject("navigationEndpoint")?.optJSONObject("browseEndpoint")
+                        val ownerBrowseId = browseEndpoint?.optString("browseId")
+                        if (!ownerBrowseId.isNullOrBlank()) {
+                            watchOwnerId = ownerBrowseId
+                        }
+                    }
+                }
+            }
+
+            if (isWatchLive && (watchOwnerId == null || watchOwnerId == channelId)) {
+                Log.d(tag, "Successfully resolved live videoId $videoId for channel $channelId")
+                videoId
+            } else {
+                Log.d(tag, "Channel $channelId is not live (videoId=$videoId, isLive=$isWatchLive, owner=$watchOwnerId)")
+                null
+            }
         } catch (e: Exception) {
-            Log.e(tag, "Error resolving live video ID", e)
+            Log.e(tag, "Error resolving live video ID for $channelId", e)
             null
         }
     }

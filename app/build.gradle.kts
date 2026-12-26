@@ -11,8 +11,8 @@ android {
         applicationId = "com.kongjjj.overlay"
         minSdk = 24
         targetSdk = 37
-        versionCode = 40
-        versionName = "1.40"
+        versionCode = 41
+        versionName = "1.41"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -40,7 +40,7 @@ android {
 }
 
 base {
-    archivesName.set("Chat_overlay_1.40")
+    archivesName.set("Chat_overlay_1.41")
 }
 
 dependencies {
@@ -70,6 +70,7 @@ dependencies {
     // Image Loading
     implementation(libs.coil.compose)
     implementation(libs.coil.gif)
+    implementation(libs.coil.svg)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)

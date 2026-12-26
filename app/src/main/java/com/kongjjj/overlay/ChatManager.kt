@@ -675,7 +675,7 @@ class ChatManager private constructor(context: Context) {
         try {
             val request = Request.Builder()
                 .url(url)
-                .header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)")
+                .header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36")
                 .header("Accept-Language", "zh-TW,zh;q=0.9,en-US;q=0.8")
                 .build()
 
@@ -683,21 +683,21 @@ class ChatManager private constructor(context: Context) {
                 if (!response.isSuccessful) return@withContext null
                 val html = response.body?.string() ?: return@withContext null
 
-                // 1. canonical link
-                val canonicalRegex = Regex("""<link\s+rel="canonical"\s+href="https://www\.youtube\.com/channel/(UC[\w-]+)"""")
+                // 1. canonical or og:url tag
+                val canonicalRegex = Regex("""<(?:link\s+rel="canonical"|meta\s+property="og:url")\s+(?:href|content)="https://www\.youtube\.com/channel/(UC[\w-]+)"""")
                 canonicalRegex.find(html)?.groupValues?.getOrNull(1)?.let { return@withContext it }
 
-                // 2. externalId
+                // 2. externalChannelId
+                val extChannelRegex = Regex(""""externalChannelId"\s*:\s*"(UC[\w-]+)"""")
+                extChannelRegex.find(html)?.groupValues?.getOrNull(1)?.let { return@withContext it }
+
+                // 3. externalId
                 val externalIdRegex = Regex(""""externalId"\s*:\s*"(UC[\w-]+)"""")
                 externalIdRegex.find(html)?.groupValues?.getOrNull(1)?.let { return@withContext it }
 
-                // 3. channelId
-                val channelIdRegex = Regex(""""channelId"\s*:\s*"(UC[\w-]+)"""")
-                channelIdRegex.find(html)?.groupValues?.getOrNull(1)?.let { return@withContext it }
-
-                // 4. /channel/UC...
-                val hrefRegex = Regex("""/channel/(UC[\w-]+)""")
-                hrefRegex.find(html)?.groupValues?.getOrNull(1)?.let { return@withContext it }
+                // 4. meta itemprop="identifier" or "channelId"
+                val itempropRegex = Regex("""<meta\s+(?:itemprop="identifier"|itemprop="channelId")\s+content="(UC[\w-]+)"""")
+                itempropRegex.find(html)?.groupValues?.getOrNull(1)?.let { return@withContext it }
             }
         } catch (e: Exception) {
             Log.e("ChatManager", "Failed to resolve YouTube handle: $handleInput", e)
