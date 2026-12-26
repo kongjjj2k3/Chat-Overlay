@@ -5,6 +5,7 @@
 <h1>Chat Overlay</h1>
 
 *一個不用登錄的Android透明 Youtube/Twitch/Kick聊天室overlay給直播使用。*
+$\color{gold}\textsf{沒有登入功能，也不支援輸入或回覆訊息，僅作為聊天紀錄檢視器使用。}$
 <br><br>
 [![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://twitch.tv)
 [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com)
@@ -70,5 +71,5 @@
 - [OBS Viewer Overlay](https://github.com/kongjjj2k3/OBS-Viewer-Overlay) : Overlay to display Twitch, Youtube, Kick live viewer count in OBS33.
 - [MediaMTX-server-bitrate-html](https://github.com/kongjjj2k3/MediaMTX-server-bitrate-html) : HTML for OBS overlay that shows current bitrate of MediaMTX RTMP & SRT servers.
 - [HK Post Box Map](https://github.com/kongjjj2k3/HK-Post-Box-Map) : 一個基於 Android、OpenStreetMap (osmdroid) 及香港 CSDI (空間數據共享平台) Open Data 打造的完整郵箱地圖與 GPS 行山軌跡記錄應用程式。
-
+- [My Passwords Locker](https://github.com/kongjjj2k3/My-Passwords-Locker) : 一個極致安全、簡潔美觀、完全離線的 Android 中文密碼保管庫程式。
 

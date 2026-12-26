@@ -2,9 +2,10 @@
 <div align="center">
 <img src="pics/Logo.jpg" width="150" height="150" alt="Chat Overlay">
 
-<h1>Chat Overlay</h1>
+<h1>𝗖𝗵𝗮𝘁 𝗢𝘃𝗲𝗿𝗹𝗮𝘆</h1>
 
-*An Android Transparent Youtube/Twitch/Kick Chat viewer app for IRL streaming.*
+*An no-login Android Transparent Youtube/Twitch/Kick Chat viewer app for IRL streaming.*
+$\color{gold}\textsf{𝗧𝗵𝗲𝗿𝗲 𝗶𝘀 𝗻𝗼 𝗹𝗼𝗴𝗶𝗻 𝗳𝗲𝗮𝘁𝘂𝗿𝗲, 𝗮𝗻𝗱 𝘁𝘆𝗽𝗶𝗻𝗴 𝗼𝗿 𝗿𝗲𝗽𝗹𝘆𝗶𝗻𝗴 𝘁𝗼 𝗺𝗲𝘀𝘀𝗮𝗴𝗲𝘀 𝗶𝘀 𝗻𝗼𝘁 𝘀𝘂𝗽𝗽𝗼𝗿𝘁𝗲𝗱; 𝗶𝘁 𝗳𝘂𝗻𝗰𝘁𝗶𝗼𝗻𝘀 𝘀𝘁𝗿𝗶𝗰𝘁𝗹𝘆 𝗮𝘀 𝗮 𝗰𝗵𝗮𝘁 𝘃𝗶𝗲𝘄𝗲𝗿.}$
 <br><br>
 [![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://twitch.tv)
 [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com)
@@ -15,7 +16,7 @@
 <br>
 ![GitHub language count](https://img.shields.io/github/languages/count/kongjjj2k3/Chat-Overlay?&style=for-the-badge)
 ![GitHub top language](https://img.shields.io/github/languages/top/kongjjj2k3/Chat-Overlay?&style=for-the-badge)
-[![License](https://img.shields.io/badge/License-MIT-orange?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-orange?style=for-the-badge)](LICENSE.txt)
 [![Release](https://img.shields.io/github/release/kongjjj2k3/Chat-Overlay?color=0000FF&label=Release&style=for-the-badge&logo=android&logoColor=white)](https://github.com/kongjjj2k3/Chat-Overlay/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/kongjjj2k3/Chat-Overlay/total?label=Downloads&style=for-the-badge&color=lightgreen)](https://github.com/kongjjj2k3/Chat-Overlay/releases)
 
@@ -69,4 +70,4 @@ You can open the GitHub releases page on your phone, download the .apk file, and
 - [OBS Viewer Overlay](https://github.com/kongjjj2k3/OBS-Viewer-Overlay) : Overlay to display Twitch, Youtube, Kick live viewer count in OBS33.
 - [MediaMTX-server-bitrate-html](https://github.com/kongjjj2k3/MediaMTX-server-bitrate-html) : HTML for OBS overlay that shows current bitrate of MediaMTX RTMP & SRT servers.
 - [HK Post Box Map](https://github.com/kongjjj2k3/HK-Post-Box-Map) : 一個基於 Android、OpenStreetMap (osmdroid) 及香港 CSDI (空間數據共享平台) Open Data 打造的完整郵箱地圖與 GPS 行山軌跡記錄應用程式。
-
+- [My Passwords Locker](https://github.com/kongjjj2k3/My-Passwords-Locker) : An extremely secure, clean, and beautiful fully offline password vault app for Android.
